@@ -35,46 +35,83 @@ data "azurerm_subnet" "postgres" {
   virtual_network_name = "ss-${var.env}-vnet"
 }
 
-# data "azurerm_key_vault" "key_vault" {
-#   name                = local.vault_name
-#   resource_group_name = local.shared_infra_rg
-# }
+data "azurerm_key_vault" "key_vault" {
+  count               = var.env == "sbox" ? 0 : 1
+  name                = local.vault_name
+  resource_group_name = local.shared_infra_rg
+}
 
-# resource "azurerm_key_vault_secret" "POSTGRES-USER" {
-#   name         = "recipe-backend-POSTGRES-USER"
-#   value        = module.postgresql_flexible.username
-#   key_vault_id = data.azurerm_key_vault.key_vault.id
-# }
+resource "azurerm_key_vault_secret" "POSTGRES-USER" {
+  count        = var.env == "sbox" ? 0 : 1
+  name         = "recipe-backend-POSTGRES-USER"
+  value        = module.postgresql_flexible.username
+  key_vault_id = data.azurerm_key_vault.key_vault[0].id
+}
 
-# resource "azurerm_key_vault_secret" "POSTGRES-PASS" {
-#   name         = "recipe-backend-POSTGRES-PASS"
-#   value        = module.postgresql_flexible.password
-#   key_vault_id = data.azurerm_key_vault.key_vault.id
-# }
+resource "azurerm_key_vault_secret" "POSTGRES-PASS" {
+  count        = var.env == "sbox" ? 0 : 1
+  name         = "recipe-backend-POSTGRES-PASS"
+  value        = module.postgresql_flexible.password
+  key_vault_id = data.azurerm_key_vault.key_vault[0].id
+}
 
-# resource "azurerm_key_vault_secret" "POSTGRES_HOST" {
-#   name         = "recipe-backend-POSTGRES-HOST"
-#   value        = module.postgresql_flexible.fqdn
-#   key_vault_id = data.azurerm_key_vault.key_vault.id
-# }
+resource "azurerm_key_vault_secret" "POSTGRES_HOST" {
+  count        = var.env == "sbox" ? 0 : 1
+  name         = "recipe-backend-POSTGRES-HOST"
+  value        = module.postgresql_flexible.fqdn
+  key_vault_id = data.azurerm_key_vault.key_vault[0].id
+}
 
 
-# resource "azurerm_key_vault_secret" "POSTGRES_DATABASE" {
-#   name         = "recipe-backend-POSTGRES-DATABASE"
-#   value        = "toffee"
-#   key_vault_id = data.azurerm_key_vault.key_vault.id
-# }
+resource "azurerm_key_vault_secret" "POSTGRES_DATABASE" {
+  count        = var.env == "sbox" ? 0 : 1
+  name         = "recipe-backend-POSTGRES-DATABASE"
+  value        = "toffee"
+  key_vault_id = data.azurerm_key_vault.key_vault[0].id
+}
 
-# resource "azurerm_key_vault_secret" "POSTGRES_DATABASE-SOURCE2" {
-#   name         = "recipe-backend-POSTGRES-DATABASE-SOURCE2"
-#   value        = "toffee"
-#   key_vault_id = data.azurerm_key_vault.key_vault.id
-# }
-# resource "azurerm_key_vault_secret" "POSTGRES_DATABASE-DESTINATION" {
-#   name         = "recipe-backend-POSTGRES-DATABASE-DESTINATION"
-#   value        = "toffee"
-#   key_vault_id = data.azurerm_key_vault.key_vault.id
-# }
+resource "azurerm_key_vault_secret" "POSTGRES_DATABASE-SOURCE2" {
+  count        = var.env == "sbox" ? 0 : 1
+  name         = "recipe-backend-POSTGRES-DATABASE-SOURCE2"
+  value        = "toffee"
+  key_vault_id = data.azurerm_key_vault.key_vault[0].id
+}
+resource "azurerm_key_vault_secret" "POSTGRES_DATABASE-DESTINATION" {
+  count        = var.env == "sbox" ? 0 : 1
+  name         = "recipe-backend-POSTGRES-DATABASE-DESTINATION"
+  value        = "toffee"
+  key_vault_id = data.azurerm_key_vault.key_vault[0].id
+}
+
+moved {
+  from = azurerm_key_vault_secret.POSTGRES-USER
+  to   = azurerm_key_vault_secret.POSTGRES-USER[0]
+}
+
+moved {
+  from = azurerm_key_vault_secret.POSTGRES-PASS
+  to   = azurerm_key_vault_secret.POSTGRES-PASS[0]
+}
+
+moved {
+  from = azurerm_key_vault_secret.POSTGRES_HOST
+  to   = azurerm_key_vault_secret.POSTGRES_HOST[0]
+}
+
+moved {
+  from = azurerm_key_vault_secret.POSTGRES_DATABASE
+  to   = azurerm_key_vault_secret.POSTGRES_DATABASE[0]
+}
+
+moved {
+  from = azurerm_key_vault_secret.POSTGRES_DATABASE-SOURCE2
+  to   = azurerm_key_vault_secret.POSTGRES_DATABASE-SOURCE2[0]
+}
+
+moved {
+  from = azurerm_key_vault_secret.POSTGRES_DATABASE-DESTINATION
+  to   = azurerm_key_vault_secret.POSTGRES_DATABASE-DESTINATION[0]
+}
 
 module "postgresql_flexible" {
   providers = {
