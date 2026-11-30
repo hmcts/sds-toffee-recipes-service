@@ -37,16 +37,6 @@ withPipeline(type, product, app) {
   // never skip stages when testing the pipeline
   env.NO_SKIP_IMG_BUILD = 'true'
 
-  if (env.CHANGE_ID == '815') {
-    def originalPlanArgs = ''
-    before('planinfra:sbox') {
-      originalPlanArgs = env.TF_CLI_ARGS_plan ?: ''
-      env.TF_CLI_ARGS_plan = '-target=module.postgres_major_upgrade_test'
-    }
-    afterAlways('planinfra:sbox') {
-      env.TF_CLI_ARGS_plan = originalPlanArgs
-    }
-  }
 
   enablePerformanceTest()
   expires(expiresAfter)
