@@ -98,7 +98,7 @@ module "postgresql_flexible" {
     }
   ]
 
-  pgsql_version = "18"
+  pgsql_version = "15"
   pgsql_sku     = var.pgsql_sku
 }
 
