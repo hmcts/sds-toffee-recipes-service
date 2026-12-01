@@ -20,7 +20,7 @@ properties([
 library "Infrastructure@${params.LIB_VERSION}"
 
 def type = "java"
-def product = "toffee"
+def product = "apple"
 def app = "recipe-backend"
 def expiresAfter = "3000-01-01"
 
