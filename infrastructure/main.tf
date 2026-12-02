@@ -100,7 +100,11 @@ module "postgresql_flexible" {
 
   pgsql_version = "18"
   pgsql_sku     = var.pgsql_sku
+
+   # Add service criticality param
+  service_criticality = var.service_criticality
 }
+
 
 # DTSPO-32691: temporarily disabled to destroy the unused sandbox App Service Plan.
 # Re-enable (uncomment) to recreate it.
