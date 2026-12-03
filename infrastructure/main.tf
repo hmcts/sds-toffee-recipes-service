@@ -101,7 +101,7 @@ module "postgresql_flexible" {
   pgsql_version = "18"
   pgsql_sku     = var.pgsql_sku
 
-   # Add service criticality param
+  # Add service criticality param
   service_criticality = var.service_criticality
 }
 
