@@ -102,7 +102,7 @@ module "postgresql_flexible" {
   pgsql_sku     = var.pgsql_sku
 
   # Add service criticality param
-  service_criticality = var.service_criticality
+  # service_criticality = var.service_criticality
 }
 
 
