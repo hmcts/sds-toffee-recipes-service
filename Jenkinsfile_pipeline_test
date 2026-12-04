@@ -33,11 +33,18 @@ static LinkedHashMap<String, Object> secret(String secretName, String envVar) {
   ]
 }
 
-withPipeline(type, product, app) {
+def pipelineConfiguration = {
   // never skip stages when testing the pipeline
   env.NO_SKIP_IMG_BUILD = 'true'
 
 
   enablePerformanceTest()
   expires(expiresAfter)
+}
+
+if ((env.CHANGE_BRANCH ?: env.BRANCH_NAME) == 'test/DTSPO-36638-sandbox-backups') {
+  echo 'Applying Terraform changes to the shared Toffee sandbox, including planned backup deletions.'
+  withParameterizedPipeline(type, product, app, 'sbox', 'sbox', pipelineConfiguration)
+} else {
+  withPipeline(type, product, app, pipelineConfiguration)
 }
