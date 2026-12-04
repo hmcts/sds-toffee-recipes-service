@@ -84,7 +84,7 @@ module "postgresql_flexible" {
   source        = "git@github.com:hmcts/terraform-module-postgresql-flexible?ref=test/DTSPO-36638-sandbox-backups"
   env           = var.env
   product       = var.product
-  name          = "${var.product}-v14-flexible"
+  name          = var.env == "sbox" ? "${var.product}-v14-flexible-test" : "${var.product}-v14-flexible"
   component     = var.component
   business_area = "sds"
   location      = var.location
