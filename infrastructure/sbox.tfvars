@@ -3,4 +3,4 @@ pgsql_sku                               = "B_Standard_B1ms"
 # DTSPO-32691: temporarily disabled with the App Service Plan module.
 # asp_sku_size                            = "B1"
 # asp_capacity                            = 1
-service_criticality = 4
+# service_criticality = 4
