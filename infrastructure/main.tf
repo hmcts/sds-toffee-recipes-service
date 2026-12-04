@@ -81,10 +81,10 @@ module "postgresql_flexible" {
     azurerm.postgres_network = azurerm.postgres_network
   }
 
-  source        = "git@github.com:hmcts/terraform-module-postgresql-flexible?ref=master"
+  source        = "git@github.com:hmcts/terraform-module-postgresql-flexible?ref=test/DTSPO-36638-sandbox-backups"
   env           = var.env
   product       = var.product
-  name          = "${var.product}-v14-flexible"
+  name          = var.env == "sbox" ? "${var.product}-v14-flexible-test" : "${var.product}-v14-flexible"
   component     = var.component
   business_area = "sds"
   location      = var.location
@@ -101,8 +101,8 @@ module "postgresql_flexible" {
   pgsql_version = "18"
   pgsql_sku     = var.pgsql_sku
 
-   # Add service criticality param
-  service_criticality = var.service_criticality
+  # Add service criticality param
+  # service_criticality = var.service_criticality
 }
 
 

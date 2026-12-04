@@ -63,8 +63,8 @@ variable "pgsql_sku" {
 # }
 
 ### add service_criticality variable declaration
-variable "service_criticality" {
-  description = "Service criticality rating from 1-5."
-  type        = number
-  default     = 1
-}
+# variable "service_criticality" {
+#   description = "Service criticality rating from 1-5."
+#   type        = number
+#   default     = 1
+# }
